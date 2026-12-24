@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务4-1 制作滑动的导航条</title>
+<!-- 教材 P99：transition 过渡、时间函数、浏览器私有前缀 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 40px 20px;
+        background: #f7f5f0;
+        background-image: linear-gradient(135deg, #fbf9f4 0%, #eee9dd 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2f2a22;
+    }
+
+    .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 64px;
+        flex-wrap: wrap;
+    }
+
+    /* 导航列表 */
+    .nav {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav li {
+        width: 80px;
+        background: #ddd;
+        line-height: 25px;
+        margin-bottom: 1px;
+        border-radius: 0 20px 20px 0;
+        border-left: 3px #666 solid;
+        padding: 0 5px;
+        transition: all 1s ease-out;
+        -webkit-transition: all 1s ease-out;
+        -moz-transition: all 1s ease-out;
+        -ms-transition: all 1s ease-out;
+        -o-transition: all 1s ease-out;
+    }
+
+    .nav a {
+        display: block;
+        line-height: 25px;
+        font-size: 14px;
+        color: #333;
+        text-decoration: none;
+        text-indent: 8px;
+        white-space: nowrap;
+    }
+
+    /* 悬停：宽度展开 + 变橙色 + 快速线性过渡（进入快、离开慢） */
+    .nav li:hover {
+        width: 120px;
+        background: orange;
+        transition: all 200ms linear;
+        -webkit-transition: all 200ms linear;
+        -moz-transition: all 200ms linear;
+        -ms-transition: all 200ms linear;
+        -o-transition: all 200ms linear;
+    }
+
+    .nav li:hover a {
+        color: white;
+    }
+
+    /* 右侧说明 */
+    .info {
+        width: 330px;
+    }
+
+    .info h1 {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .info .sub {
+        font-size: 13px;
+        line-height: 1.9;
+        color: #7d7264;
+        margin-bottom: 20px;
+    }
+
+    pre {
+        padding: 16px 18px;
+        background: #26221c;
+        color: #f0e6d6;
+        border-radius: 10px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.8;
+        overflow-x: auto;
+    }
+
+    .info .hint {
+        margin-top: 16px;
+        font-size: 12px;
+        line-height: 1.8;
+        color: #9a8f7f;
+    }
+
+    @media (max-width: 720px) {
+        .wrap {
+            gap: 40px;
+        }
+    }
+</style>
+</head>
+<body>
+    <main class="wrap">
+        <ul class="nav">
+            <li><a href="#">首页</a></li>
+            <li><a href="#">新闻动态</a></li>
+            <li><a href="#">产品中心</a></li>
+            <li><a href="#">解决方案</a></li>
+            <li><a href="#">服务支持</a></li>
+            <li><a href="#">成功案例</a></li>
+            <li><a href="#">关于我们</a></li>
+            <li><a href="#">联系我们</a></li>
+        </ul>
+
+        <section class="info">
+            <h1>任务4-1 制作滑动的导航条</h1>
+            <p class="sub">
+                鼠标悬停时，栏目宽度由 80px 变为 120px，背景变为橙色、文字变为白色。
+                进入时用 200ms 线性过渡快速展开，离开时用 1s ease-out 缓慢收回。
+            </p>
+            <pre>li {
+    width: 80px;
+    background: #ddd;
+    line-height: 25px;
+    border-radius: 0 20px 20px 0;
+    border-left: 3px #666 solid;
+    transition: all 1s ease-out;
+}
+
+li:hover {
+    width: 120px;
+    background: orange;
+    transition: all 200ms linear;
+}</pre>
+            <p class="hint">
+                提示：<code>transition</code> 需根据浏览器补全 <code>-webkit-</code>、<code>-moz-</code>、
+                <code>-ms-</code>、<code>-o-</code> 私有前缀。
+            </p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.1.5 同时使用多个变形函数</title>
+<!-- 教材 P95：translate() / rotate() / scale() 组合、transform-origin -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 46px 18px 60px;
+        background: #eef2f5;
+        background-image: linear-gradient(180deg, #f7fafc 0%, #e8eef4 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        color: #26323f;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        margin: 10px 0 44px;
+        font-size: 14px;
+        color: #6b7b8c;
+    }
+
+    /* 导航栏 */
+    .nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 34px 0 40px;
+    }
+
+    .nav li {
+        width: 96px;
+        height: 48px;
+        line-height: 48px;
+        background: #2f6fa7;
+        color: #fff;
+        border-radius: 8px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        user-select: none;
+        box-shadow: 0 4px 0 rgba(20, 50, 80, 0.22);
+        transition: transform 0.35s ease, background-color 0.35s ease;
+        transform-origin: 50% 50%;   /* 默认变形原点：中心 */
+    }
+
+    .nav li a {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* 核心：同时使用三个变形函数 */
+    .nav li:hover {
+        transform: translate(10px, 10px) rotate(30deg) scale(1, -1);
+        background: orange;
+        color: #fff;
+    }
+
+    /* 变形原点对比 */
+    .origin-box {
+        max-width: 620px;
+        margin: 0 auto 44px;
+        padding: 26px 20px 20px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 10px 28px rgba(30, 60, 90, 0.08);
+    }
+
+    .origin-box h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .origin-box .hint {
+        font-size: 12px;
+        color: #8a98a8;
+        margin-bottom: 22px;
+    }
+
+    .origin-list {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        flex-wrap: wrap;
+    }
+
+    .origin-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .square {
+        width: 74px;
+        height: 74px;
+        line-height: 74px;
+        background: #2f9e8f;
+        color: #fff;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.45s ease;
+        transform-origin: 50% 50%;
+    }
+
+    .square.left-top {
+        transform-origin: 0 0;
+    }
+
+    .square:hover {
+        transform: rotate(45deg);
+    }
+
+    .origin-item p {
+        font-size: 12px;
+        color: #6b7b8c;
+    }
+
+    /* 代码与要点 */
+    .notes {
+        max-width: 620px;
+        margin: 0 auto;
+        text-align: left;
+        background: #fff;
+        border-radius: 14px;
+        padding: 26px 30px;
+        box-shadow: 0 10px 28px rgba(30, 60, 90, 0.08);
+    }
+
+    .notes h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 14px;
+    }
+
+    pre {
+        margin: 0 0 16px;
+        padding: 16px 18px;
+        background: #1e2a36;
+        color: #d8e6f2;
+        border-radius: 8px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-x: auto;
+    }
+
+    .notes ul {
+        padding-left: 20px;
+        font-size: 13px;
+        line-height: 2;
+        color: #4a5a6a;
+    }
+
+    .notes code {
+        font-family: Consolas, "Courier New", monospace;
+        background: #eef3f8;
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: #2f6fa7;
+    }
+</style>
+</head>
+<body>
+    <h1>4.1.5 同时使用多个变形函数</h1>
+    <p class="subtitle">鼠标悬停导航栏目：右 / 下偏移 10px、顺时针旋转 30°、垂直翻转</p>
+
+    <div class="nav">
+        <ul>
+            <li><a href="#">首页</a></li>
+            <li><a href="#">新闻</a></li>
+            <li><a href="#">图片</a></li>
+            <li><a href="#">视频</a></li>
+            <li><a href="#">关于</a></li>
+        </ul>
+    </div>
+
+    <div class="origin-box">
+        <h2>变形原点 transform-origin</h2>
+        <p class="hint">悬停下方方块，观察旋转时围绕的点不同所带来的差异</p>
+        <div class="origin-list">
+            <div class="origin-item">
+                <div class="square">默认</div>
+                <p>默认原点：中心 50% 50%</p>
+            </div>
+            <div class="origin-item">
+                <div class="square left-top">左上</div>
+                <p>transform-origin: 0 0;</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notes">
+        <h2>代码要点</h2>
+        <pre>li:hover {
+    transform: translate(10px, 10px) rotate(30deg) scale(1, -1);
+    background-color: orange;
+    color: white;
+}</pre>
+        <ul>
+            <li>多个变形函数之间用<b>空格</b>分隔，不能用逗号。</li>
+            <li>函数的书写顺序会影响最终视觉效果，按教材顺序书写即可。</li>
+            <li><code>translate(10px, 10px)</code>：向右、向下各偏移 10px。</li>
+            <li><code>rotate(30deg)</code>：顺时针旋转 30°；<code>scale(1, -1)</code>：垂直翻转。</li>
+            <li><code>transform-origin</code> 默认是元素中心 <code>50% 50%</code>，也可改为 <code>0 0</code>（左上角）等。</li>
+        </ul>
+    </div>
+</body>
+</html>

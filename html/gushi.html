@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务2-2 制作古诗页面 —— 《池上》</title>
+<!-- 教材 P53：@font-face 服务器字体、背景图铺满、竖排文字、文字阴影 -->
+<style>
+    @font-face {
+        font-family: "gushi";
+        src: url("../font/gushi.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    html, body {
+        height: 100%;
+    }
+
+    body {
+        background: url("../img/chishang.jpg") no-repeat center center;
+        background-size: cover;
+        font-family: "gushi", "STKaiti", "KaiTi", "楷体", serif;
+        color: #3c3a33;
+        overflow: hidden;
+    }
+
+    /* 竖排容器：从右向左排成一列列 */
+    .poem {
+        position: absolute;
+        top: 50%;
+        right: 9%;
+        transform: translateY(-50%);
+        height: 76vh;
+        writing-mode: vertical-rl;
+        -webkit-writing-mode: vertical-rl;
+        -ms-writing-mode: tb-rl;
+        text-align: center;
+    }
+
+    h1, p, h2 {
+        writing-mode: vertical-rl;
+        -webkit-writing-mode: vertical-rl;
+        font-weight: normal;
+    }
+
+    h1 {
+        font-size: clamp(48px, 6vw, 86px);
+        line-height: 1;
+        letter-spacing: 10px;
+        margin-left: 30px;
+        text-shadow: 2px 2px 6px rgba(60, 60, 60, 0.45);
+    }
+
+    p {
+        font-size: clamp(24px, 2.6vw, 40px);
+        line-height: 1;
+        letter-spacing: 12px;
+        margin-left: 22px;
+        text-shadow: 2px 2px 4px rgba(70, 70, 70, 0.40);
+    }
+
+    h2 {
+        font-size: clamp(15px, 1.6vw, 24px);
+        line-height: 1;
+        letter-spacing: 7px;
+        margin-left: 30px;
+        color: #6b4a2a;
+        text-shadow: 1px 1px 3px rgba(80, 60, 30, 0.35);
+    }
+
+    @media (max-width: 600px) {
+        .poem {
+            right: 5%;
+            height: 72vh;
+        }
+
+        h1 {
+            letter-spacing: 6px;
+            margin-left: 18px;
+        }
+
+        p {
+            letter-spacing: 7px;
+            margin-left: 12px;
+        }
+
+        h2 {
+            letter-spacing: 4px;
+            margin-left: 16px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="poem">
+        <h1>池上</h1>
+        <p>小娃撑小艇，</p>
+        <p>偷采白莲回。</p>
+        <p>不解藏踪迹，</p>
+        <p>浮萍一道开。</p>
+        <h2>唐 · 白居易</h2>
+    </div>
+</body>
+</html>

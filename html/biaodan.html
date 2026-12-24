@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.2.1 表单输入类型</title>
+<!-- 教材 P107：常用 input 类型与 HTML5 新增 input 类型、验证属性 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 40px 16px 60px;
+        background: #eef2f7;
+        background-image: linear-gradient(180deg, #f7fafd 0%, #e7edf5 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        color: #26323f;
+    }
+
+    .card {
+        width: min(760px, 100%);
+        margin: 0 auto;
+        padding: 30px 34px 34px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 12px 36px rgba(30, 60, 100, 0.09);
+    }
+
+    h1 {
+        font-size: 22px;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        margin: 8px 0 26px;
+        text-align: center;
+        font-size: 13px;
+        color: #8694a6;
+    }
+
+    fieldset {
+        margin: 0 0 18px;
+        padding: 18px 22px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+    }
+
+    legend {
+        padding: 0 8px;
+        font-size: 14px;
+        color: #3b6ea5;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 13px;
+        flex-wrap: wrap;
+    }
+
+    .field-label {
+        flex: 0 0 158px;
+        text-align: right;
+        font-size: 13px;
+        color: #4a5568;
+    }
+
+    .field-label code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        color: #8b97a8;
+        margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="search"],
+    input[type="date"],
+    input[type="month"],
+    input[type="week"],
+    input[type="time"],
+    input[type="datetime-local"] {
+        height: 34px;
+        padding: 0 10px;
+        border: 1px solid #d5dce6;
+        border-radius: 7px;
+        font-size: 13px;
+        color: #2b3644;
+        background: #fff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="search"] {
+        width: 270px;
+        max-width: 100%;
+    }
+
+    input[type="date"],
+    input[type="month"],
+    input[type="week"],
+    input[type="time"],
+    input[type="datetime-local"] {
+        width: 172px;
+    }
+
+    input[type="range"] {
+        width: 220px;
+        accent-color: #3b6ea5;
+    }
+
+    input[type="color"] {
+        width: 46px;
+        height: 32px;
+        padding: 2px;
+        border: 1px solid #d5dce6;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    input[type="file"] {
+        font-size: 12px;
+        color: #4a5568;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="url"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="number"]:focus,
+    input[type="search"]:focus,
+    input[type="date"]:focus,
+    input[type="month"]:focus,
+    input[type="week"]:focus,
+    input[type="time"]:focus,
+    input[type="datetime-local"]:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+    }
+
+    .options {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        font-size: 13px;
+        color: #3d4a59;
+    }
+
+    .options label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .options input {
+        accent-color: #3b6ea5;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 8px;
+    }
+
+    .actions input {
+        height: 36px;
+        padding: 0 28px;
+        border: none;
+        border-radius: 18px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .actions input[type="submit"] {
+        background: #3b6ea5;
+        color: #fff;
+    }
+
+    .actions input[type="submit"]:hover {
+        background: #2f5b8a;
+    }
+
+    .actions input[type="reset"] {
+        background: #eef2f7;
+        color: #44546a;
+    }
+
+    .actions input[type="reset"]:hover {
+        background: #e2e8f0;
+    }
+
+    .actions input:active {
+        transform: translateY(1px);
+    }
+
+    .tip {
+        margin: 18px 0 0;
+        padding: 12px 16px;
+        background: #f4f8fc;
+        border-left: 3px solid #3b6ea5;
+        border-radius: 4px;
+        font-size: 12px;
+        line-height: 1.9;
+        color: #5b6b7d;
+    }
+
+    .tip code {
+        font-family: Consolas, "Courier New", monospace;
+        color: #2f5b8a;
+    }
+
+    @media (max-width: 560px) {
+        .card {
+            padding: 24px 18px;
+        }
+
+        .field-label {
+            flex-basis: 100%;
+            text-align: left;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <h1>4.2.1 表单输入类型</h1>
+        <p class="subtitle">常用 input 类型 &nbsp;·&nbsp; HTML5 新增 input 类型 &nbsp;·&nbsp; 表单验证</p>
+
+        <form action="#" method="get"
+              onsubmit="alert('表单校验通过，准备提交！'); return false;">
+            <fieldset>
+                <legend>一、常用输入类型</legend>
+
+                <div class="row">
+                    <label class="field-label" for="user">用户名 <code>text</code></label>
+                    <input type="text" id="user" name="user" placeholder="请输入用户名" required>
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="pwd">密码 <code>password</code></label>
+                    <input type="password" id="pwd" name="pwd" placeholder="请输入密码">
+                </div>
+
+                <div class="row">
+                    <span class="field-label">性别 <code>radio</code></span>
+                    <div class="options">
+                        <label><input type="radio" name="sex" value="male" checked> 男</label>
+                        <label><input type="radio" name="sex" value="female"> 女</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <span class="field-label">爱好 <code>checkbox</code></span>
+                    <div class="options">
+                        <label><input type="checkbox" name="hobby" value="music" checked> 音乐</label>
+                        <label><input type="checkbox" name="hobby" value="travel"> 旅行</label>
+                        <label><input type="checkbox" name="hobby" value="sport"> 运动</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <span class="field-label">照片 <code>file</code></span>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                </div>
+
+                <div class="row">
+                    <span class="field-label">普通按钮 <code>button</code></span>
+                    <div class="options">
+                        <input type="button" value="点我提示"
+                               onclick="alert('这是 type=&quot;button&quot; 的普通按钮，不会提交表单')">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>二、HTML5 新增输入类型</legend>
+
+                <div class="row">
+                    <label class="field-label" for="homepage">个人主页 <code>url</code></label>
+                    <input type="url" id="homepage" name="homepage" placeholder="http://example.com">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="email">邮箱 <code>email</code></label>
+                    <input type="email" id="email" name="email" placeholder="example@qq.com">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="tel">电话 <code>tel</code></label>
+                    <input type="tel" id="tel" name="tel" placeholder="13800138000">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="age">年龄 <code>number</code></label>
+                    <input type="number" id="age" name="age" value="18" min="1" max="100" step="1">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="volume">音量 <code>range</code></label>
+                    <input type="range" id="volume" name="volume" min="0" max="100" value="50">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="keyword">关键词 <code>search</code></label>
+                    <input type="search" id="keyword" name="keyword" placeholder="输入关键词后回车">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="color">颜色 <code>color</code></label>
+                    <input type="color" id="color" name="color" value="#3b6ea5">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="birthday">生日 <code>date</code></label>
+                    <input type="date" id="birthday" name="birthday" value="2004-06-01">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="month">月份 <code>month</code></label>
+                    <input type="month" id="month" name="month" value="2024-06">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="week">周 <code>week</code></label>
+                    <input type="week" id="week" name="week" value="2024-W23">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="clock">时间 <code>time</code></label>
+                    <input type="time" id="clock" name="clock" value="08:30">
+                </div>
+
+                <div class="row">
+                    <label class="field-label" for="meeting">日期时间 <code>datetime-local</code></label>
+                    <input type="datetime-local" id="meeting" name="meeting" value="2024-06-01T09:00">
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <input type="submit" value="提交表单">
+                <input type="reset" value="重置">
+            </div>
+
+            <p class="tip">
+                验证提示：提交表单时，浏览器会自动校验 <code>url</code>、<code>email</code> 的格式，
+                以及 <code>number</code> 的 <code>min</code> / <code>max</code> 范围；
+                日期类控件会弹出日期 / 时间选择器。
+            </p>
+        </form>
+    </div>
+</body>
+</html>

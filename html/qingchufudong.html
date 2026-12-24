@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.1.2 清除浮动</title>
+<!-- 教材 P137（图5-10、图5-11）：浮动导致父级塌陷，以及 BFC / 伪元素 / 额外标签清除浮动 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 40px 16px 70px;
+        background: #f2f5f9;
+        background-image: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        color: #263444;
+    }
+
+    .page {
+        width: min(760px, 100%);
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        margin: 10px 0 30px;
+        text-align: center;
+        font-size: 13px;
+        color: #7c8b9c;
+    }
+
+    .card {
+        margin-bottom: 20px;
+        padding: 24px 28px 26px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(30, 60, 100, 0.07);
+    }
+
+    .card h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .num {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        text-align: center;
+        border-radius: 8px;
+        background: #e8f0fa;
+        color: #3b6ea5;
+        font-size: 12px;
+        font-family: Consolas, "Courier New", monospace;
+    }
+
+    .demo {
+        overflow: hidden;
+        padding: 18px 14px;
+        margin-bottom: 14px;
+        background: #f7f9fc;
+        border: 1px solid #eef2f7;
+        border-radius: 10px;
+    }
+
+    /* ------- 父盒子与子盒子 ------- */
+    .father {
+        width: 320px;
+        margin: 0 auto 12px;
+        background: #4a90e2;
+        border-radius: 4px;
+    }
+
+    .son1,
+    .son2 {
+        float: left;
+        height: 100px;
+    }
+
+    .son1 {
+        width: 100px;
+        background: pink;
+    }
+
+    .son2 {
+        width: 200px;
+        background: purple;
+    }
+
+    .clear {
+        clear: both;
+    }
+
+    /* 01 未清除：父级高度塌陷，用虚线框标出父元素的位置 */
+    .father.collapse {
+        outline: 2px dashed #e57373;
+        outline-offset: 0;
+    }
+
+    /* 02 触发 BFC */
+    .father.bfc {
+        overflow: hidden;
+    }
+
+    /* 03 ::after 伪元素清除（推荐） */
+    .father.clearfix::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    .desc {
+        margin-bottom: 12px;
+        font-size: 13px;
+        line-height: 1.9;
+        color: #55657a;
+    }
+
+    .desc code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: #eef3f9;
+        color: #2f6fa7;
+    }
+
+    pre {
+        padding: 14px 16px;
+        background: #1e2a36;
+        color: #d8e6f2;
+        border-radius: 8px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12.5px;
+        line-height: 1.75;
+        overflow-x: auto;
+    }
+
+    @media (max-width: 400px) {
+        .card {
+            padding: 20px 16px;
+        }
+
+        .demo {
+            padding: 14px 6px;
+        }
+
+        .father {
+            width: 300px;
+        }
+
+        .son1 {
+            width: 90px;
+        }
+
+        .son2 {
+            width: 190px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="page">
+        <h1>5.1.2 清除浮动</h1>
+        <p class="subtitle">父盒子高度塌陷的原因与三种解决方法（教材图5-10、图5-11）</p>
+
+        <section class="card">
+            <h2><span class="num">01</span>问题现象：父级高度塌陷</h2>
+
+            <div class="demo">
+                <div class="father collapse">
+                    <div class="son1"></div>
+                    <div class="son2"></div>
+                </div>
+                <div class="clear"></div>
+            </div>
+
+            <p class="desc">
+                父盒子只设置了背景色，没有设置高度。两个子盒子设置 <code>float: left</code> 后脱离标准文档流，
+                父盒子高度塌陷为 0，蓝色背景无法显示（红色虚线为父元素所在位置）。
+            </p>
+
+            <pre>.father { width: 320px; background: #4a90e2; }
+.son1 { float: left; width: 100px; height: 100px; background: pink; }
+.son2 { float: left; width: 200px; height: 100px; background: purple; }</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">02</span>解决方法一：为父级触发 BFC</h2>
+
+            <div class="demo">
+                <div class="father bfc">
+                    <div class="son1"></div>
+                    <div class="son2"></div>
+                </div>
+            </div>
+
+            <p class="desc">
+                给父级设置 <code>overflow: hidden;</code>（或 <code>auto</code>）触发 BFC，
+                父级会包含内部的浮动元素，高度被正常撑开。注意：溢出内容可能被裁剪。
+            </p>
+
+            <pre>.father {
+    overflow: hidden;   /* 触发 BFC，清除浮动 */
+}</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">03</span>解决方法二：::after 伪元素清除（推荐）</h2>
+
+            <div class="demo">
+                <div class="father clearfix">
+                    <div class="son1"></div>
+                    <div class="son2"></div>
+                </div>
+            </div>
+
+            <p class="desc">
+                在父元素上添加 <code>::after</code> 伪元素，设置 <code>content: ""</code>、
+                <code>display: block</code> 和 <code>clear: both</code>，不必增加额外的 HTML 标签。
+            </p>
+
+            <pre>.father::after {
+    content: "";
+    display: block;
+    clear: both;
+}</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">04</span>解决方法三：额外标签法</h2>
+
+            <div class="demo">
+                <div class="father">
+                    <div class="son1"></div>
+                    <div class="son2"></div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+
+            <p class="desc">
+                在浮动元素之后添加一个空标签（如 <code>&lt;div class="clear"&gt;&lt;/div&gt;</code>）
+                并设置 <code>clear: both;</code>。兼容性好，但会引入无意义的标签。
+            </p>
+
+            <pre>&lt;div class="father"&gt;
+    &lt;div class="son1"&gt;&lt;/div&gt;
+    &lt;div class="son2"&gt;&lt;/div&gt;
+    &lt;div class="clear"&gt;&lt;/div&gt;   &lt;!-- clear: both; --&gt;
+&lt;/div&gt;</pre>
+        </section>
+    </div>
+</body>
+</html>

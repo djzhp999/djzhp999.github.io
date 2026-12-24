@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务3-1 制作信纸页面</title>
+<!-- 教材 P66：CSS3 多重背景、背景定位与平铺、行高与横线对应 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 36px 16px 48px;
+        background: #eef3e6;
+        background-image: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.85), transparent 55%),
+                          radial-gradient(circle at 85% 85%, rgba(206, 224, 196, 0.65), transparent 55%);
+        font-family: "STKaiti", "KaiTi", "楷体", "SimSun", serif;
+        color: #33432f;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 30px;
+        font-weight: normal;
+        letter-spacing: 6px;
+        color: #3f5c3f;
+        margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+        text-align: center;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: #84957f;
+        margin-bottom: 28px;
+    }
+
+    /* 信纸：6 张背景图由逗号分隔，顺序与 repeat / position 一一对应 */
+    .letter {
+        width: min(380px, calc(100vw - 110px));
+        margin: 0 auto;
+        padding: 64px 40px 52px;
+        border: 3px solid #4a8b4a;
+        border-radius: 2px;
+        background-color: #eef6e9;
+        background-image:
+            url("../img/topleft.png"),
+            url("../img/topright.png"),
+            url("../img/bottomleft.png"),
+            url("../img/bottomright.png"),
+            url("../img/line.png"),
+            url("../img/wendi.png");
+        background-repeat:
+            no-repeat, no-repeat, no-repeat, no-repeat, repeat-y, repeat;
+        background-position:
+            left top, right top, left bottom, right bottom, center top, center top;
+        background-size:
+            58px 58px, 58px 58px, 58px 58px, 58px 58px, 420px 24px, 96px 96px;
+        box-shadow: 0 12px 34px rgba(60, 90, 50, 0.16);
+        font-size: 16px;
+        line-height: 24px;          /* 与 line.png 的 24px 平铺高度严格对应 */
+        color: #33432f;
+        word-break: break-all;
+    }
+
+    .letter p {
+        text-indent: 2em;
+        line-height: 24px;
+    }
+
+    .letter .salutation {
+        text-indent: 0;
+    }
+
+    .letter .signature {
+        text-indent: 0;
+        text-align: right;
+    }
+
+    .tip {
+        width: min(380px, calc(100vw - 110px));
+        margin: 22px auto 0;
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        font-size: 12px;
+        line-height: 1.8;
+        color: #8a9786;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+    <h1 class="page-title">寄小读者</h1>
+    <p class="page-subtitle">教学示例 · 信纸样式演示</p>
+
+    <div class="letter">
+        <p class="salutation">小朋友们：</p>
+        <p>见字如面。秋天到了，窗外的梧桐叶一片片落下来，像一封封写满叮咛的信。我坐在书桌前，忽然很想念你们。</p>
+        <p>还记得春天我们一起读诗的日子吗？你们把小诗抄在扉页上，字迹歪歪扭扭，却格外认真。那一刻我忽然明白，文字的力量不在辞藻，而在真心。</p>
+        <p>希望你们每天都能读一点书，写几句话，把看到的风景和心里的感动记下来。等你们长大，再翻开这些纸页，会看见一个认真生活过的自己。</p>
+        <p>天凉了，记得添衣。愿你们平安、快乐，像小树一样向上生长。</p>
+        <p class="signature">你们的大朋友　于灯下</p>
+    </div>
+
+    <p class="tip">
+        说明：本页正文为教学示例文字，仅用于演示信纸样式；如需按教材原文提交，可自行替换为冰心《寄小读者》节选。
+    </p>
+</body>
+</html>

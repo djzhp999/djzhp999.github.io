@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务4-5 制作电子杂志页面</title>
+<!-- 教材 P119：多列布局、column-span、首字放大、图文混排 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 34px 16px 60px;
+        background: #f2eee5;
+        background-image: linear-gradient(160deg, #f7f3ea 0%, #ece5d7 100%);
+        font-family: "Songti SC", "SimSun", "宋体", serif;
+        color: #33302a;
+    }
+
+    .magazine {
+        width: min(800px, 100%);
+        margin: 20px auto;
+        padding: 34px 38px 40px;
+        background: #fffdf8;
+        box-shadow: 0 14px 40px rgba(90, 70, 30, 0.12);
+
+        /* 三列多列布局 */
+        column-count: 3;
+        -webkit-column-count: 3;
+        -moz-column-count: 3;
+        column-gap: 30px;
+        -webkit-column-gap: 30px;
+        -moz-column-gap: 30px;
+        column-rule: 1px dashed #999;
+        -webkit-column-rule: 1px dashed #999;
+        -moz-column-rule: 1px dashed #999;
+
+        font-size: 14px;
+        line-height: 1.9;
+        text-align: justify;
+    }
+
+    /* 标题横跨所有列 */
+    h1,
+    h2 {
+        column-span: all;
+        -webkit-column-span: all;
+        text-align: center;
+    }
+
+    h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        color: #2f2a22;
+    }
+
+    h2 {
+        margin: 0 0 20px;
+        font-size: 13px;
+        font-weight: normal;
+        letter-spacing: 3px;
+        color: #9a8f7c;
+    }
+
+    h2::after {
+        content: "";
+        display: block;
+        width: 46px;
+        height: 2px;
+        margin: 12px auto 0;
+        background: #b08a52;
+    }
+
+    p {
+        margin: 0 0 11px;
+        text-indent: 2em;
+    }
+
+    /* 第一段第一个字放大（首字下沉） */
+    p:first-of-type {
+        text-indent: 0;
+    }
+
+    p:first-of-type::first-letter {
+        float: left;
+        margin: 5px 5px 0 0;
+        font-size: 34px;
+        font-weight: bold;
+        line-height: 1;
+        color: #8c3b2e;
+    }
+
+    /* 配图：放在第三段之后 */
+    figure {
+        margin: 4px 0 12px;
+        break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+    }
+
+    figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+    }
+
+    figcaption {
+        margin-top: 6px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #9a8f7c;
+        text-indent: 0;
+    }
+
+    @media (max-width: 720px) {
+        .magazine {
+            column-count: 2;
+            -webkit-column-count: 2;
+            -moz-column-count: 2;
+            padding: 28px 24px 32px;
+            column-gap: 22px;
+            -webkit-column-gap: 22px;
+            -moz-column-gap: 22px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .magazine {
+            column-count: 1;
+            -webkit-column-count: 1;
+            -moz-column-count: 1;
+        }
+
+        h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+</head>
+<body>
+    <article class="magazine">
+        <h1>冰岛：世界尽头的风景</h1>
+        <h2>文 / 林间</h2>
+
+        <p>在地图的西北角，有一座被海洋与冰川共同雕刻的岛屿——冰岛。它的名字里藏着寒冷的秘密，风景却常常温柔得令人意外。</p>
+        <p>冬季的冰岛，白昼短得像一声叹息。太阳迟迟升起，在天边停留片刻，又把光和热交给漫长的夜。</p>
+        <p>极光是这片夜色的主角。绿色的光带时而安静地铺展，时而像被风掀起的绸缎，在头顶缓缓流动。</p>
+
+        <figure>
+            <img src="../img/Iceland.jpg" alt="冰岛的极光、山脉与湖泊">
+            <figcaption>冰岛，夜色中的极光与湖泊。</figcaption>
+        </figure>
+
+        <p>山与湖是另一组奇妙的组合。远处的雪线在暮色中泛着淡蓝，湖水把天光、山影和云的形状一并收进怀里，风一吹，便碎成细小的波纹。</p>
+        <p>生活在这里的人并不多。他们与风、与海、与地热为邻，学会在漫长的黑夜里读书、写字、围炉而坐，把等待过成一种从容的日常。</p>
+        <p>世界尽头的风景，其实并不荒凉。它只是以另一种节奏提醒我们：慢一点，再慢一点，才能听见雪落下的声音。</p>
+    </article>
+</body>
+</html>

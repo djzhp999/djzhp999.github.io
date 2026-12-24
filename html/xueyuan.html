@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学员信息页面</title>
+<!-- 教材 P115（图4-40）：表单综合、range 与 output 联动、datalist 候选 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: green;
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .box {
+        width: 300px;
+        height: 400px;
+        margin: 30px auto;
+        padding: 20px 8px 0;
+    }
+
+    h2 {
+        margin-bottom: 16px;
+        text-align: center;
+        font-size: 19px;
+        font-weight: normal;
+        letter-spacing: 3px;
+        color: #fff;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        margin: 9px 0;
+    }
+
+    .box span {
+        display: inline-block;
+        width: 100px;
+        padding-right: 10px;
+        text-align: right;
+        font-size: 14px;
+        color: #fff;
+    }
+
+    .box input {
+        width: 150px;
+        height: 28px;
+        padding: 2px 6px;
+        border: 2px solid orange;
+        border-radius: 4px;
+        background: #fff;
+        font-size: 13px;
+        color: #333;
+    }
+
+    .box input:focus {
+        outline: none;
+        border-color: #ffb74d;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .box input::placeholder {
+        color: #b3b3b3;
+    }
+
+    .box input[type="range"] {
+        padding: 0;
+        border: none;
+        background: transparent;
+        accent-color: #ffd54f;
+        box-shadow: none;
+    }
+
+    .box output {
+        display: inline-block;
+        width: 26px;
+        margin-left: 4px;
+        font-size: 14px;
+        color: #fff;
+    }
+
+    #tijiao {
+        width: 70px;
+        border: none;
+        background: red;
+        color: #fff;
+        cursor: pointer;
+        letter-spacing: 2px;
+    }
+
+    #tijiao:hover {
+        background: #d32f2f;
+    }
+
+    .btn {
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    @media (max-width: 340px) {
+        .box {
+            width: 100%;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="box">
+        <h2>学员信息登记</h2>
+
+        <form oninput="y.value=x.value" action="#" method="get">
+            <p class="row">
+                <span>姓名：</span>
+                <input type="text" name="name" placeholder="请输入姓名">
+            </p>
+
+            <p class="row">
+                <span>年龄：</span>
+                <input type="range" name="x" id="age" min="1" max="100" value="18">
+                <output name="y" for="age">18</output>
+            </p>
+
+            <p class="row">
+                <span>邮箱：</span>
+                <input type="email" name="email" placeholder="example@163.com">
+            </p>
+
+            <p class="row">
+                <span>成绩：</span>
+                <input type="number" name="score" min="0" max="100" step="1" placeholder="0 - 100">
+            </p>
+
+            <p class="row">
+                <span>城市：</span>
+                <input type="text" name="city" list="cities" placeholder="请选择或输入">
+            </p>
+
+            <datalist id="cities">
+                <option value="杭州"></option>
+                <option value="宁波"></option>
+                <option value="温州"></option>
+                <option value="嘉兴"></option>
+                <option value="湖州"></option>
+                <option value="绍兴"></option>
+                <option value="金华"></option>
+                <option value="衢州"></option>
+                <option value="舟山"></option>
+                <option value="台州"></option>
+                <option value="丽水"></option>
+            </datalist>
+
+            <p class="row btn">
+                <input type="submit" id="tijiao" value="提交">
+            </p>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务3-2 制作风景页面</title>
+<!-- 教材 P78：border-image 图像边框、圆角、上导航 + 下左中右三栏布局 -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        padding: 30px 16px;
+        background: #f4efe4;
+        background-image: linear-gradient(160deg, #fbf7ee 0%, #efe7d6 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        color: #4a3520;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 22px;
+        font-weight: normal;
+        letter-spacing: 4px;
+        color: #6b4b2a;
+        margin: 4px 0 22px;
+    }
+
+    /* 外层容器：图像边框 + 居中 */
+    #zong {
+        width: 440px;
+        height: 360px;
+        margin: 10px auto;
+        border: 15px solid #8a5a2a;
+        border-image: url("../img/bk.png") 15;
+        background: #fffdf8;
+        box-shadow: 0 10px 30px rgba(90, 60, 20, 0.18);
+    }
+
+    /* 顶部导航 */
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin: 16px 0 10px;
+    }
+
+    nav a {
+        display: block;
+        font-size: 13px;
+        letter-spacing: 1px;
+        color: #5b3b1f;
+        text-decoration: none;
+        padding: 2px 0;
+        border-bottom: 1px solid transparent;
+        transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover {
+        color: #c0392b;
+        border-bottom-color: #c0392b;
+    }
+
+    /* 下方三栏：浮动排列，父容器 overflow:hidden 触发 BFC 清除浮动 */
+    #main {
+        overflow: hidden;
+        padding: 0;
+    }
+
+    #left,
+    #center,
+    #right {
+        float: left;
+        height: 240px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #efe6d2;
+    }
+
+    #left,
+    #right {
+        width: 52px;
+    }
+
+    #center {
+        width: 300px;
+        margin: 0 3px;
+    }
+
+    #left img,
+    #right img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+    #center img {
+        width: 300px;
+        height: 240px;
+        display: block;
+        border-radius: 20px;
+        object-fit: cover;
+    }
+
+    .caption {
+        clear: both;
+        margin-top: 8px;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #8a6a44;
+    }
+
+    @media (max-width: 520px) {
+        #zong {
+            width: 340px;
+            height: 320px;
+        }
+
+        #left,
+        #right {
+            width: 32px;
+            height: 200px;
+        }
+
+        #center {
+            width: 240px;
+            margin: 0 2px;
+        }
+
+        #center img {
+            width: 240px;
+            height: 200px;
+        }
+
+        nav ul {
+            gap: 9px;
+        }
+
+        nav a {
+            font-size: 12px;
+        }
+    }
+</style>
+</head>
+<body>
+    <h1 class="page-title">风景 · 极光与湖泊</h1>
+
+    <div id="zong">
+        <nav>
+            <ul>
+                <li><a href="#">首页</a></li>
+                <li><a href="#">冰岛</a></li>
+                <li><a href="#">极光</a></li>
+                <li><a href="#">湖泊</a></li>
+                <li><a href="#">关于</a></li>
+            </ul>
+        </nav>
+
+        <div id="main">
+            <div id="left">
+                <img src="../img/swiper.jpg" alt="日落湖面">
+            </div>
+            <div id="center">
+                <img src="../img/Iceland.jpg" alt="冰岛极光与湖泊">
+            </div>
+            <div id="right">
+                <img src="../img/swiper.jpg" alt="日落湖面">
+            </div>
+        </div>
+
+        <p class="caption">冰岛 · 极光、山脉与湖面</p>
+    </div>
+</body>
+</html>
